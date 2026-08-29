@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<meta
+    name="theme-color"
+    content="#07090c"
+>
+
+<title>FuelFlow AI — Smart Fuel Availability</title>
+
+<!-- =====================================================
+     GOOGLE FONT
+     ===================================================== -->
+
+<link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+>
+
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+>
+
+
+<!-- =====================================================
+     LEAFLET
+     ===================================================== -->
+
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+>
+
+
+<!-- =====================================================
+     FUELFLOW CSS
+     ===================================================== -->
+
+<link
+    rel="stylesheet"
+    href="style.css"
+>
+```
+
+</head>
+
+<body>
+
+<!-- =========================================================
+     NAVBAR
+     ========================================================= -->
+
+<header class="navbar">
+
+```
+<div class="nav-inner">
+
+    <a
+        href="#"
+        class="brand"
+    >
+
+        <div class="brand-mark">
+            ⛽
+        </div>
+
+        <div class="brand-text">
+
+            <strong>
+                FuelFlow
+            </strong>
+
+            <span>
+                AI
+            </span>
+
+        </div>
+
+    </a>
+
+
+    <div class="nav-center">
+
+        <span class="nav-live-indicator">
+            <span class="live-dot"></span>
+            Live Network
+        </span>
+
+    </div>
+
+
+    <div class="nav-actions">
+
+        <button
+            class="nav-button"
+            onclick="getUserLocation()"
+        >
+
+            <span class="nav-location-icon">
+                ⌖
+            </span>
+
+            <span>
+                Use my location
+            </span>
+
+        </button>
+
+    </div>
+
+</div>
+```
+
+</header>
+
+<!-- =========================================================
+     MAIN
+     ========================================================= -->
+
+<main>
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+
+<section class="hero">
+
+```
+<div class="hero-glow hero-glow-one"></div>
+<div class="hero-glow hero-glow-two"></div>
+
+
+<div class="hero-content">
+
+
+    <!-- HERO BADGE -->
+
+    <div class="hero-badge">
+
+        <span class="live-dot"></span>
+
+        <span>
+            AI-POWERED FUEL INTELLIGENCE
+        </span>
+
+    </div>
+
+
+    <!-- HERO TITLE -->
+
+    <h1>
+
+        Find fuel
+        <span>before</span>
+        you arrive.
+
+    </h1>
+
+
+    <p class="hero-description">
+
+        Know where fuel is available, compare nearby
+        stations and reserve what you need before
+        reaching the pump.
+
+    </p>
+
+
+    <!-- HERO TRUST ROW -->
+
+    <div class="hero-trust-row">
+
+        <div class="hero-trust-item">
+
+            <span>
+                ✓
+            </span>
+
+            Real-time insights
+
+        </div>
+
+
+        <div class="hero-trust-item">
+
+            <span>
+                ✓
+            </span>
+
+            AI confidence
+
+        </div>
+
+
+        <div class="hero-trust-item">
+
+            <span>
+                ✓
+            </span>
+
+            Secure reservations
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         FUEL SELECTOR
+         ================================================= -->
+
+    <div
+        class="fuel-selector-wrapper"
+        id="fuelSelectorWrapper"
+    >
+
+        <button
+            class="fuel-selector"
+            type="button"
+            onclick="toggleFuelDropdown(event)"
+        >
+
+            <div class="fuel-selector-left">
+
+                <div
+                    class="fuel-main-icon"
+                    id="selectedFuelIcon"
+                >
+                    ⛽
+                </div>
+
+
+                <div class="fuel-selector-content">
+
+                    <span class="selector-label">
+                        SEARCH BY FUEL
+                    </span>
+
+                    <strong id="selectedFuel">
+                        All Fuels
+                    </strong>
+
+                    <small id="selectedFuelDescription">
+                        View availability across all fuel types
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="fuel-selector-right">
+
+                <span class="fuel-selector-hint">
+                    Select
+                </span>
+
+                <span class="fuel-arrow">
+                    ↓
+                </span>
+
+            </div>
+
+        </button>
+
+
+        <!-- DROPDOWN -->
+
+        <div
+            class="fuel-dropdown"
+            id="fuelDropdown"
+        >
+
+
+            <!-- ALL -->
+
+            <button
+                class="fuel-option active"
+                data-fuel="all"
+                onclick="selectFuel(
+                    'all',
+                    'All Fuels',
+                    'View availability across all fuel types',
+                    '⛽'
+                )"
+            >
+
+                <span class="fuel-option-icon">
+                    ⛽
+                </span>
+
+                <span class="fuel-option-content">
+
+                    <strong>
+                        All Fuels
+                    </strong>
+
+                    <small>
+                        All available fuel types
+                    </small>
+
+                </span>
+
+                <span class="fuel-check">
+                    ✓
+                </span>
+
+            </button>
+
+
+            <!-- PETROL -->
+
+            <button
+                class="fuel-option"
+                data-fuel="petrol"
+                onclick="selectFuel(
+                    'petrol',
+                    'Petrol',
+                    'Check petrol availability',
+                    '⛽'
+                )"
+            >
+
+                <span class="fuel-option-icon">
+                    ⛽
+                </span>
+
+                <span class="fuel-option-content">
+
+                    <strong>
+                        Petrol
+                    </strong>
+
+                    <small>
+                        Petrol availability
+                    </small>
+
+                </span>
+
+                <span class="fuel-check">
+                    ✓
+                </span>
+
+            </button>
+
+
+            <!-- DIESEL -->
+
+            <button
+                class="fuel-option"
+                data-fuel="diesel"
+                onclick="selectFuel(
+                    'diesel',
+                    'Diesel',
+                    'Check diesel availability',
+                    '▣'
+                )"
+            >
+
+                <span class="fuel-option-icon">
+                    ▣
+                </span>
+
+                <span class="fuel-option-content">
+
+                    <strong>
+                        Diesel
+                    </strong>
+
+                    <small>
+                        Diesel availability
+                    </small>
+
+                </span>
+
+                <span class="fuel-check">
+                    ✓
+                </span>
+
+            </button>
+
+
+            <!-- CNG -->
+
+            <button
+                class="fuel-option"
+                data-fuel="cng"
+                onclick="selectFuel(
+                    'cng',
+                    'CNG',
+                    'Check CNG availability',
+                    '◉'
+                )"
+            >
+
+                <span class="fuel-option-icon">
+                    ◉
+                </span>
+
+                <span class="fuel-option-content">
+
+                    <strong>
+                        CNG
+                    </strong>
+
+                    <small>
+                        CNG availability
+                    </small>
+
+                </span>
+
+                <span class="fuel-check">
+                    ✓
+                </span>
+
+            </button>
+
+
+            <!-- EV -->
+
+            <button
+                class="fuel-option"
+                data-fuel="ev"
+                onclick="selectFuel(
+                    'ev',
+                    'EV Charging',
+                    'Check charging availability',
+                    '⚡'
+                )"
+            >
+
+                <span class="fuel-option-icon">
+                    ⚡
+                </span>
+
+                <span class="fuel-option-content">
+
+                    <strong>
+                        EV Charging
+                    </strong>
+
+                    <small>
+                        Charging availability
+                    </small>
+
+                </span>
+
+                <span class="fuel-check">
+                    ✓
+                </span>
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+```
+
+</section>
+
+<!-- =========================================================
+     MAP SECTION
+     ========================================================= -->
+
+<section class="map-section">
+
+```
+<div class="section-container">
+
+
+    <!-- SECTION HEADER -->
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="eyebrow">
+                LIVE NETWORK
+            </span>
+
+            <h2>
+                Fuel stations
+                <span>near you</span>
+            </h2>
+
+            <p>
+                Discover nearby fuel stations and
+                monitor their availability in real time.
+            </p>
+
+        </div>
+
+
+        <button
+            class="location-button"
+            onclick="getUserLocation()"
+        >
+
+            <span>
+                ⌖
+            </span>
+
+            Locate me
+
+        </button>
+
+    </div>
+
+
+    <!-- MAP CARD -->
+
+    <div class="map-card">
+
+
+        <!-- MAP TOP BAR -->
+
+        <div class="map-topbar">
+
+            <div class="map-topbar-left">
+
+                <div class="map-indicator">
+                    <span class="status-pulse"></span>
+                </div>
+
+                <div>
+
+                    <strong>
+                        Station network
+                    </strong>
+
+                    <span>
+                        Live availability map
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="map-topbar-right">
+
+                <span class="map-data-badge">
+                    AI DATA
+                </span>
+
+                <span class="map-data-badge">
+                    LIVE
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAP -->
+
+        <div class="map-wrapper">
+
+            <div id="map"></div>
+
+            <div class="map-overlay">
+
+                <div class="map-status">
+
+                    <span class="status-pulse"></span>
+
+                    <span>
+                        Live station data
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAP LEGEND -->
+
+        <div class="map-legend">
+
+            <div class="legend-item">
+
+                <span class="legend-dot available"></span>
+
+                Available
+
+            </div>
+
+            <div class="legend-item">
+
+                <span class="legend-dot low"></span>
+
+                Low
+
+            </div>
+
+            <div class="legend-item">
+
+                <span class="legend-dot unavailable"></span>
+
+                Unavailable
+
+            </div>
+
+            <div class="legend-item">
+
+                <span class="legend-user-dot"></span>
+
+                Your location
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+```
+
+</section>
+
+<!-- =========================================================
+     STATIONS SECTION
+     ========================================================= -->
+
+<section class="stations-section">
+
+```
+<div class="section-container">
+
+
+    <!-- HEADER -->
+
+    <div class="station-section-header">
+
+
+        <div class="section-heading station-heading">
+
+            <div>
+
+                <span class="eyebrow">
+                    SMART SEARCH
+                </span>
+
+                <h2>
+                    Available
+                    <span>stations</span>
+                </h2>
+
+                <p id="stationCountText">
+                    Showing stations
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="station-header-status">
+
+            <span class="status-pulse"></span>
+
+            <span>
+                Availability monitored
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- STATION GRID -->
+
+    <div
+        id="stations"
+        class="stations-grid"
+    >
+
+        <div class="loading-card">
+
+            <div class="loading-spinner"></div>
+
+            <p>
+                Loading nearby stations...
+            </p>
+
+            <small>
+                Connecting to FuelFlow network
+            </small>
+
+        </div>
+
+    </div>
+
+
+</div>
+```
+
+</section>
+
+<!-- =========================================================
+     FUTURE FEATURES
+     ========================================================= -->
+
+<section class="future-section">
+
+```
+<div class="section-container">
+
+    <div class="future-card">
+
+
+        <div class="future-card-glow"></div>
+
+
+        <div class="future-content">
+
+            <span class="future-label">
+                FUELFLOW AI
+            </span>
+
+            <h2>
+                Smarter fuel decisions,
+                <span>every journey.</span>
+            </h2>
+
+            <p>
+                FuelFlow combines station intelligence,
+                predictive availability and digital
+                reservations to make refuelling simpler.
+            </p>
+
+
+            <div class="future-mini-features">
+
+                <span>
+                    AI Predictions
+                </span>
+
+                <span>
+                    Smart Routing
+                </span>
+
+                <span>
+                    Digital Reservations
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="future-stats">
+
+
+            <div class="future-stat">
+
+                <strong>
+                    AI
+                </strong>
+
+                <span>
+                    Availability
+                </span>
+
+            </div>
+
+
+            <div class="future-stat">
+
+                <strong>
+                    LIVE
+                </strong>
+
+                <span>
+                    Station Data
+                </span>
+
+            </div>
+
+
+            <div class="future-stat">
+
+                <strong>
+                    ₹
+                </strong>
+
+                <span>
+                    Secure Payments
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+```
+
+</section>
+
+</main>
+
+<!-- =========================================================
+     RESERVATION MODAL
+     ========================================================= -->
+
+<div
+    class="modal-overlay"
+    id="reserveModal"
+>
+
+```
+<div class="reserve-modal">
+
+
+    <button
+        class="modal-close"
+        onclick="closeReserveModal()"
+        aria-label="Close"
+    >
+        ×
+    </button>
+
+
+    <!-- ICON -->
+
+    <div class="reserve-icon">
+        ⛽
+    </div>
+
+
+    <div class="modal-eyebrow">
+        RESERVE FUEL
+    </div>
+
+
+    <h2>
+        Reserve your fuel
+    </h2>
+
+
+    <p class="modal-description">
+        Choose the quantity you need and continue
+        to secure your reservation.
+    </p>
+
+
+    <!-- STATION -->
+
+    <div class="reservation-station">
+
+        <div class="reservation-station-icon">
+            ⛽
+        </div>
+
+        <div>
+
+            <strong id="reserveStationName">
+                Fuel Station
+            </strong>
+
+            <span id="reserveFuelType">
+                Petrol
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- INFO -->
+
+    <div class="reservation-info-grid">
+
+
+        <div class="reservation-info">
+
+            <small>
+                AVAILABILITY
+            </small>
+
+            <strong id="reserveAvailability">
+                Available
+            </strong>
+
+        </div>
+
+
+        <div class="reservation-info">
+
+            <small>
+                UNIT
+            </small>
+
+            <strong id="quantityUnit">
+                Litres
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUANTITY -->
+
+    <label
+        class="quantity-label"
+        for="fuelQuantity"
+    >
+        Quantity
+    </label>
+
+
+    <div class="quantity-input-wrapper">
+
+        <input
+            id="fuelQuantity"
+            type="number"
+            min="0.1"
+            step="0.1"
+            value="5"
+        >
+
+        <span id="quantityUnitInput">
+            Litres
+        </span>
+
+    </div>
+
+
+    <!-- PRICE INFORMATION -->
+
+    <div class="reservation-price-preview">
+
+        <div>
+
+            <span>
+                Estimated total
+            </span>
+
+            <strong id="estimatedPrice">
+                ₹475.00
+            </strong>
+
+        </div>
+
+        <small>
+            Final amount calculated at checkout
+        </small>
+
+    </div>
+
+
+    <!-- SECURITY -->
+
+    <div class="payment-note">
+
+        <span class="payment-lock">
+            🔒
+        </span>
+
+        <div>
+
+            <strong>
+                Secure payment
+            </strong>
+
+            <small>
+                Powered by Razorpay Test Mode
+            </small>
+
+        </div>
+
+        <span class="secure-check">
+            ✓
+        </span>
+
+    </div>
+
+
+    <!-- CONFIRM -->
+
+    <button
+        class="reserve-confirm-button"
+        onclick="confirmReservation()"
+    >
+
+        <span>
+            Continue to Payment
+        </span>
+
+        <span>
+            →
+        </span>
+
+    </button>
+
+
+    <!-- CANCEL -->
+
+    <button
+        class="modal-cancel"
+        onclick="closeReserveModal()"
+    >
+        Cancel
+    </button>
+
+
+</div>
+```
+
+</div>
+
+<!-- =========================================================
+     SUCCESS MODAL
+     ========================================================= -->
+
+<div
+    class="modal-overlay"
+    id="successModal"
+>
+
+```
+<div class="success-modal">
+
+
+    <button
+        class="modal-close"
+        onclick="closeSuccessModal()"
+        aria-label="Close"
+    >
+        ×
+    </button>
+
+
+    <!-- SUCCESS ICON -->
+
+    <div class="success-icon">
+        ✓
+    </div>
+
+
+    <div class="modal-eyebrow">
+        RESERVATION CONFIRMED
+    </div>
+
+
+    <h2>
+        You're all set.
+    </h2>
+
+
+    <p class="success-subtitle">
+        Your payment has been verified and
+        your fuel reservation is confirmed.
+    </p>
+
+
+    <!-- SUCCESS MESSAGE -->
+
+    <div
+        id="successMessage"
+        class="success-message"
+    ></div>
+
+
+    <!-- CHECKLIST -->
+
+    <div class="success-checklist">
+
+        <div>
+
+            <span>
+                ✓
+            </span>
+
+            Payment verified
+
+        </div>
+
+
+        <div>
+
+            <span>
+                ✓
+            </span>
+
+            Reservation confirmed
+
+        </div>
+
+
+        <div>
+
+            <span>
+                ✓
+            </span>
+
+            Station details saved
+
+        </div>
+
+    </div>
+
+
+    <!-- DONE -->
+
+    <button
+        class="reserve-confirm-button"
+        onclick="closeSuccessModal()"
+    >
+
+        <span>
+            Done
+        </span>
+
+        <span>
+            ✓
+        </span>
+
+    </button>
+
+
+</div>
+```
+
+</div>
+
+<!-- =========================================================
+     RAZORPAY
+     ========================================================= -->
+
+<script
+    src="https://checkout.razorpay.com/v1/checkout.js"
+></script>
+
+<!-- =========================================================
+     LEAFLET
+     ========================================================= -->
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+></script>
+
+<!-- =========================================================
+     FUELFLOW JS
+     ========================================================= -->
+
+<script
+    src="script.js"
+></script>
+
+</body>
+
+</html>
