@@ -4,9 +4,9 @@
 
 > **Find fuel before you arrive.**
 
-FuelFlow AI is a smart fuel-intelligence platform designed to help users discover nearby fuel stations, check real-time fuel availability, view AI-based confidence information, and reserve the required amount of fuel before reaching the station.
+FuelFlow AI is a smart fuel-intelligence platform designed to help users discover nearby fuel stations, check fuel availability, view AI-based confidence information, and reserve the required amount of fuel before reaching the station.
 
-The platform combines **location-based station discovery, fuel availability monitoring, AI-assisted predictions, interactive maps, and digital reservations** into a single modern interface.
+The platform combines **location-based station discovery, fuel availability monitoring, AI-assisted predictions, interactive maps, and digital fuel reservations** into one modern interface.
 
 ---
 
@@ -16,42 +16,50 @@ Finding fuel during long journeys or in unfamiliar areas can be difficult, espec
 
 FuelFlow AI addresses this problem by providing users with a centralized platform where they can:
 
-* 📍 Discover nearby fuel stations
-* ⛽ Check Petrol, Diesel, CNG and EV availability
-* 🗺️ View stations on an interactive live map
-* 🤖 View AI confidence for station availability
-* 🔎 Filter stations by fuel type
-* 📦 Select the required quantity
-* 💳 Proceed through a secure reservation/payment flow
-* ✅ Receive reservation confirmation
+- 📍 Discover nearby fuel stations
+- ⛽ Check Petrol, Diesel, CNG and EV availability
+- 🗺️ View stations on an interactive map
+- 🤖 View AI-based confidence information
+- 🔎 Filter stations according to fuel type
+- 📦 Select the required fuel quantity
+- 💳 Continue through a digital payment/reservation flow
+- ✅ Receive reservation confirmation
 
 The goal is to reduce unnecessary detours, waiting time and uncertainty while refuelling.
 
 ---
 
-## 🎯 Problem Statement
+# 🎯 Problem Statement
 
-Drivers often face uncertainty about fuel availability when travelling.
+Drivers often face uncertainty about fuel availability while travelling.
 
 A fuel station may be:
 
-* Listed on a map but temporarily out of fuel
-* Running low on a particular fuel type
-* Crowded or difficult to identify
-* Far from the user's current location
-* Unable to provide the required quantity
+- Listed on a map but temporarily out of fuel
+- Running low on a particular fuel type
+- Far from the user's current location
+- Unable to provide the required quantity
+- Difficult to identify among multiple nearby stations
 
 This can result in:
 
-> **Extra travel → wasted time → increased fuel consumption → inconvenience**
+```text
+Extra Travel
+     ↓
+Wasted Time
+     ↓
+Additional Fuel Consumption
+     ↓
+Driver Inconvenience
+```
 
 FuelFlow AI aims to make fuel availability **more predictable and accessible before the user reaches the station.**
 
 ---
 
-## 💡 Our Solution
+# 💡 Our Solution
 
-FuelFlow AI provides a unified platform that connects:
+FuelFlow AI provides a unified platform connecting:
 
 ```text
 User Location
@@ -75,88 +83,91 @@ This creates a smoother and more informed refuelling experience.
 
 ---
 
-## ✨ Key Features
+# ✨ Key Features
 
-
-### 📍 Smart Location Detection
+## 📍 Smart Location Detection
 
 Users can allow location access to identify their current position and explore nearby fuel stations.
 
-### 🗺️ Interactive Station Map
+The application displays the user's location directly on the interactive map.
 
-FuelFlow AI uses an interactive map to display fuel stations geographically.
+---
 
-Station markers visually represent availability status:
+## 🗺️ Interactive Station Map
 
-* 🟢 **Available**
-* 🟡 **Low**
-* 🔴 **Unavailable**
-* 🔵 **User Location**
+FuelFlow AI uses an interactive map to display nearby fuel stations geographically.
+
+Station markers visually represent availability:
+
+- 🟢 **Available**
+- 🟡 **Low**
+- 🔴 **Unavailable**
+- 🔵 **User Location**
 
 Station names are also displayed directly on the map.
 
 ---
 
-### ⛽ Multi-Fuel Support
+## ⛽ Multi-Fuel Support
 
-Users can filter the station network according to their requirements.
+Users can filter stations according to their fuel requirements.
 
-Supported fuel categories:
+Supported fuel categories include:
 
-| Fuel Type   | Support |
-| ----------- | ------- |
-| Petrol      | ✅       |
-| Diesel      | ✅       |
-| CNG         | ✅       |
-| EV Charging | ✅       |
+| Fuel Type | Support |
+|-----------|---------|
+| Petrol | ✅ |
+| Diesel | ✅ |
+| CNG | ✅ |
+| EV Charging | ✅ |
 
 The interface dynamically updates station information according to the selected fuel type.
 
 ---
 
-### 🤖 AI Confidence
+## 🤖 AI Confidence
 
 FuelFlow AI provides an AI confidence indicator associated with station availability.
 
-This helps communicate how reliable the current availability information is.
-
-Example:
+For example:
 
 ```text
 AI CONFIDENCE
       82%
 ```
 
-The project also includes an ML component for training and prediction.
+This helps communicate how reliable the current availability prediction is.
+
+The project also contains an ML component for training and prediction.
 
 ---
 
-### 🔎 Smart Station Search
+## 🔎 Smart Station Discovery
 
-Users can explore stations through a clean, responsive station-card interface.
+Each station card provides important information such as:
 
-Each station provides information such as:
+- Station name
+- Location
+- Fuel availability
+- AI confidence
+- Selected fuel
+- Current status
 
-* Station name
-* Location
-* Fuel availability
-* AI confidence
-* Selected fuel
-* Current status
+Users can quickly compare stations without opening each station individually.
 
 ---
 
-### 📦 Fuel Reservation
+## 📦 Fuel Reservation
 
-Users can select a station and reserve the fuel they need.
+Users can select a station and reserve the amount of fuel they require.
 
-The reservation interface allows the user to specify:
+The reservation interface allows users to specify:
 
 ```text
 Fuel Type
 Quantity
 Unit
-Estimated Total
+Estimated Amount
 ```
 
 For example:
@@ -167,74 +178,121 @@ Petrol
 ₹475
 ```
 
-The system dynamically handles different units such as:
+The system supports different units depending on the fuel type:
 
-* Litres for Petrol/Diesel/CNG
-* kWh for EV charging
+- Petrol → Litres
+- Diesel → Litres
+- CNG → Litres
+- EV → kWh
 
 ---
 
-### 💳 Digital Payment / Reservation Flow
+## 💳 Digital Payment / Reservation Flow
 
-FuelFlow AI includes a digital payment/reservation experience designed for the prototype.
+FuelFlow AI contains a prototype digital payment experience.
 
-The flow is:
+The workflow is:
 
 ```text
 Select Station
       ↓
 Reserve Fuel
       ↓
-Select Quantity
+Select Fuel Quantity
       ↓
-Calculate Amount
+Calculate Total Amount
       ↓
-Payment
+Payment Interface
       ↓
-Verification
+Payment Completion
       ↓
-Reservation Confirmed
+Reservation Confirmation
 ```
 
-> **Prototype Note:** Payment functionality can be configured for demonstration/testing purposes and should not be considered a production payment implementation unless connected to a verified payment provider.
+The payment interface is intended for prototype and demonstration purposes.
+
+> **Prototype Note:** The current payment experience is designed for demonstration. A production deployment would require integration with a verified payment provider and complete server-side payment verification.
 
 ---
 
-### ✅ Reservation Confirmation
+## ✅ Reservation Confirmation
 
-After successful completion, users receive a confirmation screen containing:
+After successful completion, users receive a confirmation screen containing information such as:
 
-* Reserved fuel
-* Quantity
-* Station
-* Payment verification status
-* Reservation confirmation
-* Payment/reference information
+- Reserved fuel
+- Quantity
+- Station
+- Payment status
+- Reservation confirmation
+- Payment/reference information
 
 ---
 
-## 🎨 UI / Design
+# 🎨 UI / Design
 
 FuelFlow AI uses a modern **premium dark interface** designed to resemble a real-world SaaS/product platform.
 
-Design characteristics include:
+The interface includes:
 
-* Dark premium theme
-* Blue accent system
-* Glass-style cards
-* Interactive map
-* Responsive layouts
-* Smooth hover effects
-* Modern typography
-* Status indicators
-* Reservation modals
-* Interactive fuel selector
+- Premium dark theme
+- Blue accent system
+- Glass-style cards
+- Interactive map
+- Responsive layouts
+- Smooth hover effects
+- Modern typography
+- Availability indicators
+- Reservation modals
+- Interactive fuel selector
+- Clean station cards
 
-The interface is designed to remain clean while presenting a large amount of real-time information.
+The design focuses on keeping the interface professional while presenting multiple types of information.
 
 ---
 
-## 🧠 Artificial Intelligence & Machine Learning
+# 📸 Project Screenshots
+
+## 🏠 FuelFlow AI Homepage
+
+![FuelFlow AI Homepage](screenshots/homepage.png)
+
+The main dashboard provides an overview of nearby fuel stations, fuel availability and the interactive map.
+
+---
+
+## 🗺️ Live Fuel Station Map
+
+![FuelFlow AI Map](screenshots/map.png)
+
+The interactive map displays nearby stations along with availability indicators and station names.
+
+---
+
+## 📦 Fuel Reservation
+
+![FuelFlow AI Reservation](screenshots/reservation.png)
+
+Users can select the fuel type and quantity they want to reserve before reaching the station.
+
+---
+
+## 💳 Payment Interface
+
+![FuelFlow AI Payment](screenshots/payment.png)
+
+The prototype payment interface allows the user to proceed with the calculated reservation amount.
+
+---
+
+## ✅ Reservation Success
+
+![FuelFlow AI Success](screenshots/success.png)
+
+After completing the payment flow, the user receives a reservation confirmation.
+
+---
+
+# 🧠 Artificial Intelligence & Machine Learning
 
 The project includes an ML component designed around fuel availability prediction.
 
@@ -254,7 +312,7 @@ backend/
 ```text
 Training Data
       ↓
-Data Generation / Preparation
+Data Preparation
       ↓
 Model Training
       ↓
@@ -265,51 +323,27 @@ Prediction
 Fuel Availability Intelligence
 ```
 
-The model can be further developed using real-world station data, historical availability, demand patterns and additional contextual features.
+The ML component can be further developed using real-world station data, historical availability, demand patterns and additional contextual features.
 
 ---
-## 📸 Project Screenshots
 
-### FuelFlow AI Dashboard
-
-![FuelFlow Dashboard](screenshots/dashboard.png)
-
-### Fuel Selection
-
-![Fuel Selection](screenshots/fuel-selection.png)
-
-### Live Station Map
-
-![Live Station Map](screenshots/live-map.png)
-
-### Station Availability
-
-![Station Availability](screenshots/stations.png)
-
-### Fuel Reservation
-
-![Fuel Reservation](screenshots/reservation.png)
-
-### Payment
-
-![Payment](screenshots/payment.png)
-## 🏗️ Project Architecture
+# 🏗️ Project Architecture
 
 ```text
                     ┌─────────────────────┐
-                    │      User           │
+                    │        User         │
                     └──────────┬──────────┘
                                │
                                ▼
                     ┌─────────────────────┐
                     │   FuelFlow Frontend │
-                    │ HTML / CSS / JS      │
+                    │    HTML / CSS / JS   │
                     └──────────┬──────────┘
                                │
                  ┌─────────────┼─────────────┐
                  │             │             │
                  ▼             ▼             ▼
-              Map API      Flask API      UI Logic
+              Leaflet       Flask API     UI Logic
                  │             │
                  │             ▼
                  │       Station Data
@@ -323,43 +357,46 @@ The model can be further developed using real-world station data, historical ava
 
 ---
 
-## 🛠️ Technology Stack
+# 🛠️ Technology Stack
 
-### Frontend
+## Frontend
 
-* HTML5
-* CSS3
-* JavaScript
-* Leaflet.js
-* OpenStreetMap
+- HTML5
+- CSS3
+- JavaScript
+- Leaflet.js
+- OpenStreetMap
 
-### Backend
+## Backend
 
-* Python
-* Flask
-* Flask-CORS
+- Python
+- Flask
+- Flask-CORS
 
-### Machine Learning
+## Machine Learning
 
-* Python
-* Scikit-learn
-* Pickle
-* CSV-based training data
+- Python
+- Scikit-learn
+- Pandas
+- Pickle
+- CSV-based training data
 
-### Payment / Reservation
+## Payment / Reservation
 
-* Digital payment/reservation prototype flow
-* Razorpay-compatible test architecture
+- Digital payment prototype
+- Reservation workflow
+- Dynamic amount calculation
+- Payment confirmation flow
 
-### Development Tools
+## Development Tools
 
-* Visual Studio Code
-* Git
-* GitHub
+- Visual Studio Code
+- Git
+- GitHub
 
 ---
 
-## 📁 Project Structure
+# 📁 Project Structure
 
 ```text
 FuelFlow-AI/
@@ -368,6 +405,13 @@ FuelFlow-AI/
 ├── style.css
 ├── script.js
 ├── fuelflow_training_data.csv
+│
+├── screenshots/
+│   ├── homepage.png
+│   ├── map.png
+│   ├── reservation.png
+│   ├── payment.png
+│   └── success.png
 │
 ├── backend/
 │   ├── app.py
@@ -385,61 +429,59 @@ FuelFlow-AI/
 
 ---
 
-## ⚙️ Installation & Setup
+# ⚙️ Installation & Setup
 
-### 1. Clone the repository
+## 1. Clone the Repository
 
 ```bash
 git clone https://github.com/parasmishra334/FuelFlow-AI.git
 ```
 
-### 2. Navigate to the project
+---
+
+## 2. Navigate to the Project
 
 ```bash
 cd FuelFlow-AI
 ```
 
-### 3. Install Python dependencies
+---
 
-Navigate to the backend directory:
+## 3. Install Python Dependencies
+
+Navigate to the backend:
 
 ```bash
 cd backend
 ```
 
-If a `requirements.txt` file is available:
-
-```bash
-pip install -r requirements.txt
-```
-
-Otherwise, install the required packages:
+Install the required packages:
 
 ```bash
 pip install flask flask-cors pandas scikit-learn
 ```
 
-### 4. Start the Flask backend
+---
+
+## 4. Start the Flask Backend
+
+Run:
 
 ```bash
 python app.py
 ```
 
-The backend should run at:
+The backend should start at:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-### 5. Open the frontend
+---
 
-Open:
+## 5. Open the Frontend
 
-```text
-index.html
-```
-
-using a local development server such as VS Code Live Server.
+Open the project using a local development server such as **VS Code Live Server**.
 
 The frontend communicates with the Flask backend through:
 
@@ -449,30 +491,30 @@ http://127.0.0.1:5000
 
 ---
 
-## 🔌 API
+# 🔌 API
 
-The current backend provides station and reservation-related functionality.
+The backend provides station and reservation-related functionality.
 
-### Station Endpoint
+## Station Endpoint
 
 ```http
 GET /stations
 ```
 
-Returns station information including:
+The endpoint returns station information including:
 
-* Station ID
-* Station name
-* Location
-* Latitude
-* Longitude
-* Petrol availability
-* Diesel availability
-* CNG availability
-* EV availability
-* AI confidence
+- Station ID
+- Station name
+- Location
+- Latitude
+- Longitude
+- Petrol availability
+- Diesel availability
+- CNG availability
+- EV availability
+- AI confidence
 
-Example structure:
+Example:
 
 ```json
 {
@@ -491,7 +533,7 @@ Example structure:
 
 ---
 
-## 📊 Availability System
+# 📊 Fuel Availability System
 
 Fuel availability is represented using three primary states:
 
@@ -509,78 +551,84 @@ UNAVAILABLE
 Fuel currently cannot be reserved
 ```
 
-These states are also represented visually on the map.
+These states are also represented visually on the map and station cards.
 
 ---
 
-## 🔐 Security Considerations
+# 🔐 Security Considerations
 
 FuelFlow AI is currently a prototype.
 
-For a production deployment, additional security measures would be required, including:
+For production deployment, additional security measures would be required, including:
 
-* HTTPS
-* Secure authentication
-* Database-backed reservations
-* Server-side validation
-* Secure payment gateway integration
-* API authentication
-* Rate limiting
-* Secure secret management
-* Production WSGI server
-* Database transaction handling
-* User privacy controls
+- HTTPS
+- Secure authentication
+- Database-backed reservations
+- Server-side validation
+- Secure payment gateway integration
+- API authentication
+- Rate limiting
+- Secure secret management
+- Production WSGI server
+- Database transaction handling
+- User privacy controls
 
-**Never expose API secrets, payment secrets, passwords or `.env` credentials in the GitHub repository.**
-
----
-
-## 🚧 Current Prototype Status
-
-FuelFlow AI is currently being developed as a functional prototype.
-
-### Currently Implemented
-
-* ✅ Premium dark UI
-* ✅ Responsive dashboard
-* ✅ Interactive Leaflet map
-* ✅ Station markers
-* ✅ Station names on map
-* ✅ User location detection
-* ✅ Fuel filtering
-* ✅ Petrol availability
-* ✅ Diesel availability
-* ✅ CNG availability
-* ✅ EV charging availability
-* ✅ AI confidence display
-* ✅ Flask backend
-* ✅ ML model component
-* ✅ Fuel reservation interface
-* ✅ Quantity selection
-* ✅ Dynamic pricing
-* ✅ Reservation confirmation flow
-* ✅ GitHub project repository
+**Never expose API keys, payment secrets, passwords or `.env` credentials in GitHub.**
 
 ---
 
-## 🔮 Future Scope
+# 🚧 Current Prototype Status
+
+FuelFlow AI is currently a functional prototype.
+
+### Implemented
+
+- ✅ Premium dark UI
+- ✅ Responsive dashboard
+- ✅ Interactive Leaflet map
+- ✅ Station markers
+- ✅ Station names on map
+- ✅ User location detection
+- ✅ Fuel filtering
+- ✅ Petrol availability
+- ✅ Diesel availability
+- ✅ CNG availability
+- ✅ EV charging availability
+- ✅ AI confidence display
+- ✅ Flask backend
+- ✅ ML model component
+- ✅ Fuel reservation interface
+- ✅ Quantity selection
+- ✅ Dynamic pricing
+- ✅ Digital payment prototype
+- ✅ Reservation confirmation
+- ✅ GitHub repository
+- ✅ Project screenshots
+
+---
+
+# 🔮 Future Scope
 
 FuelFlow AI can be expanded into a complete real-world platform.
 
-### 1. Real-Time Station Data
+## 1. Real-Time Station Data
 
 Integrate verified fuel station APIs or direct station/operator data.
 
-### 2. Predictive Fuel Availability
+---
+
+## 2. Predictive Fuel Availability
 
 Use historical data and machine learning to predict:
 
-* Future fuel shortages
-* Station demand
-* Peak refuelling periods
-* Expected availability
+- Future fuel shortages
+- Station demand
+- Peak refuelling periods
+- Expected availability
 
-### 3. Smart Routing
+---
+
+## 3. Smart Routing
 
 Recommend the best station based on:
 
@@ -596,47 +644,55 @@ Price
 Estimated Waiting Time
 ```
 
-### 4. Live Station Updates
+---
+
+## 4. Live Station Updates
 
 Allow station operators to update inventory information in real time.
 
-### 5. Advanced AI
+---
+
+## 5. Advanced AI
 
 Future versions could incorporate:
 
-* Time-series forecasting
-* Demand prediction
-* Traffic prediction
-* Dynamic availability scoring
-* Personalized station recommendations
+- Time-series forecasting
+- Demand prediction
+- Traffic prediction
+- Dynamic availability scoring
+- Personalized station recommendations
 
-### 6. Production Payment Integration
+---
+
+## 6. Production Payment Integration
 
 Connect the reservation system to a verified production payment provider with proper server-side payment verification.
 
-### 7. Mobile Application
+---
+
+## 7. Mobile Application
 
 Develop Android and iOS applications for easier access while travelling.
 
 ---
 
-## 🌍 Potential Impact
+# 🌍 Potential Impact
 
 FuelFlow AI can help reduce:
 
-* Unnecessary station visits
-* Fuel-searching time
-* Travel detours
-* Driver uncertainty
-* Waiting caused by unavailable fuel
+- Unnecessary station visits
+- Fuel-searching time
+- Travel detours
+- Driver uncertainty
+- Waiting caused by unavailable fuel
 
 It can also provide fuel stations with a digital platform for communicating availability to customers.
 
 ---
 
-## 🎥 Prototype Demonstration
+# 🎥 Prototype Demonstration
 
-The project includes a complete prototype workflow:
+The complete prototype workflow is:
 
 ```text
 Open FuelFlow AI
@@ -649,38 +705,42 @@ Select Fuel Type
        ↓
 Check Availability
        ↓
-Open Station
+Select Station
        ↓
 Reserve Fuel
        ↓
 Select Quantity
        ↓
-View Estimated Amount
+Calculate Total Amount
        ↓
-Complete Prototype Payment Flow
+Complete Payment Prototype
        ↓
 Reservation Confirmed
 ```
 
 ---
 
-## 👨‍💻 Developer
+# 👨‍💻 Developer
 
-### Paras Mishra
+## Paras Mishra
 
 **B.Tech Computer Science & Engineering**
 
-Allen House Group of Institutions
+**Allen House Group of Institutions**
 
 GitHub:
 
-[@parasmishra334 on GitHub](https://github.com/parasmishra334?utm_source=chatgpt.com)
+https://github.com/parasmishra334
+
+Project Repository:
+
+https://github.com/parasmishra334/FuelFlow-AI
 
 ---
 
-## 🏆 Project
+# 🏆 Project
 
-**FuelFlow AI**
+## FuelFlow AI
 
 ### Smart Fuel Availability & Reservation Platform
 
@@ -692,7 +752,7 @@ Built as a technology prototype exploring the combination of:
 
 ---
 
-## 📜 License
+# 📜 License
 
 This project is currently intended for educational, prototype and demonstration purposes.
 
@@ -700,10 +760,12 @@ A production license can be added when the project is prepared for public deploy
 
 ---
 
-## ⭐ Support
+# ⭐ Support
 
 If you find the project interesting, consider giving the repository a ⭐ on GitHub.
 
 ---
 
-**FuelFlow AI — Making every refuelling decision smarter. ⛽🤖**
+## ⛽ FuelFlow AI
+
+**Making every refuelling decision smarter. 🤖**
