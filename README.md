@@ -77,6 +77,7 @@ This creates a smoother and more informed refuelling experience.
 
 ## ✨ Key Features
 
+
 ### 📍 Smart Location Detection
 
 Users can allow location access to identify their current position and explore nearby fuel stations.
@@ -267,7 +268,31 @@ Fuel Availability Intelligence
 The model can be further developed using real-world station data, historical availability, demand patterns and additional contextual features.
 
 ---
+## 📸 Project Screenshots
 
+### FuelFlow AI Dashboard
+
+![FuelFlow Dashboard](screenshots/dashboard.png)
+
+### Fuel Selection
+
+![Fuel Selection](screenshots/fuel-selection.png)
+
+### Live Station Map
+
+![Live Station Map](screenshots/live-map.png)
+
+### Station Availability
+
+![Station Availability](screenshots/stations.png)
+
+### Fuel Reservation
+
+![Fuel Reservation](screenshots/reservation.png)
+
+### Payment
+
+![Payment](screenshots/payment.png)
 ## 🏗️ Project Architecture
 
 ```text
